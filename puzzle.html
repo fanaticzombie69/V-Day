@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Love Puzzle 💕</title>
+  <link rel="stylesheet" href="puzzle-style.css">
+</head>
+<body>
+
+  <!-- Back Button -->
+  <button class="glass-back-btn" onclick="goBack()">❮ <span class="back-text">Back</span></button>
+
+  <!-- Floating Hearts -->
+  <div class="hearts-container">
+    <span>💕</span><span>💖</span><span>💗</span><span>💕</span>
+    <span>💖</span><span>💞</span><span>💗</span><span>💕</span>
+  </div>
+
+  <div class="puzzle-container">
+    <header class="puzzle-header">
+      <h1>Find Our Love Words 💖</h1>
+      <p class="subtitle">Click, hold & drag to find the hidden words!</p>
+    </header>
+
+    <div class="puzzle-content">
+      <!-- Word List -->
+      <div class="word-list">
+        <h3>Words to Find:</h3>
+        <div class="words-grid">
+          <!-- Words will be dynamically loaded here -->
+        </div>
+        <div class="found-counter">
+          <p>Found: <span id="foundCount">0</span> / 10</p>
+        </div>
+      </div>
+
+      <!-- Word Search Grid -->
+      <div class="grid-wrapper">
+        <div id="wordGrid" class="word-grid"></div>
+      </div>
+    </div>
+
+    <!-- Completion Message -->
+    <div id="completionMsg" class="completion-message">
+      <div class="completion-content">
+        <h2>🎉 You Found Them All! 🎉</h2>
+        <p>Just like these words, our love was meant to be found ❤️</p>
+        <button onclick="resetPuzzle()" class="reset-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="puzzle.js"></script>
+</body>
+</html>

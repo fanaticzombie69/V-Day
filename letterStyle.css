@@ -1,0 +1,177 @@
+/* Page Layout */
+.letter-page {
+  min-height: 100vh;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #fff5f7, #ffe8ee, #fff0f5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Add this new rule for the background image layer */
+.letter-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('photos/babe.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3; /* This makes it 70% transparent (30% visible) */
+  z-index: 0;
+}
+
+/* Update letter-wrapper to be above the background */
+.letter-wrapper {
+  position: relative;
+  max-width: 820px;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Title */
+.letter-title {
+  font-size: 2.5rem;
+  color: #e75480;
+  margin-bottom: 50px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+  z-index: 1;
+  position: relative;
+}
+
+.wax-seal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  border-radius: 20px;
+  transition: opacity 1s ease;
+}
+
+/* Wax Seal */
+.wax-seal {
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle at top left, #ff4d6d, #8b0000);
+  border-radius: 50%;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.wax-seal:hover {
+  transform: scale(1.08);
+}
+
+.wax-seal span {
+  font-size: 2.5rem;
+  color: white;
+}
+
+/* Seal Text */
+.seal-text {
+  margin-top: 18px;
+  font-weight: bold;
+  color: #e75480;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Letter Paper */
+.letter-paper {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 45px;
+  box-shadow: 0 20px 50px rgba(231,84,128,0.25);
+  opacity: 0.3;
+  filter: blur(10px);
+  transition: all 1s ease;
+}
+
+/* Reveal State */
+.letter-paper.revealed {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Content */
+.letter-content {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #444;
+  line-height: 1.8;
+}
+
+.letter-date {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.letter-greeting {
+  font-size: 1.8rem;
+  color: #e75480;
+  text-align: center;
+  margin-bottom: 30px;
+  font-family: 'Brush Script MT', cursive;
+}
+
+.letter-body p {
+  margin-bottom: 22px;
+  text-indent: 30px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.letter-closing {
+  text-align: center;
+  margin-top: 40px;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.letter-signature {
+  text-align: center;
+  font-size: 2rem;
+  color: #e75480;
+  margin-top: 10px;
+  font-family: 'Brush Script MT', cursive;
+}
+
+/* Back Button */
+.glass-back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: rgb(244, 243, 243);
+  backdrop-filter: blur(12px);
+  color: #e75480;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(231,84,128,0.3);
+  z-index: 10;
+}
+
+.glass-back-btn:hover {
+  transform: scale(1.05);
+}
